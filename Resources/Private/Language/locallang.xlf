@@ -234,6 +234,9 @@
 			<trans-unit id="users.message.resetSent" resname="users.message.resetSent">
 				<source>An email with a link to set a password was requested for %s.</source>
 			</trans-unit>
+			<trans-unit id="users.message.resetFailed" resname="users.message.resetFailed">
+				<source>The email to %s could not be sent: the mail settings of this installation do not work. The user exists; once mail works, send the link again with the envelope button.</source>
+			</trans-unit>
 			<trans-unit id="users.message.resetUnavailable" resname="users.message.resetUnavailable">
 				<source>No email was sent to %s: password reset is switched off, or the user is disabled.</source>
 			</trans-unit>

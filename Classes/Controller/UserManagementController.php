@@ -10,6 +10,8 @@ use Proudnerds\Utilities\Domain\UserInput;
 use Proudnerds\Utilities\Service\BackendUserManager;
 use Proudnerds\Utilities\Service\BackendUserSwitcher;
 use Psr\Http\Message\ResponseInterface;
+use Psr\Log\LoggerInterface;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use TYPO3\CMS\Backend\Authentication\PasswordReset;
 use TYPO3\CMS\Backend\Routing\UriBuilder;
 use TYPO3\CMS\Backend\Template\ModuleTemplate;
@@ -34,6 +36,7 @@ final class UserManagementController extends ActionController
         private readonly Context $context,
         private readonly BackendUserSwitcher $userSwitcher,
         private readonly UriBuilder $backendUriBuilder,
+        private readonly LoggerInterface $logger,
     ) {}
 
     public function listAction(): ResponseInterface
@@ -257,7 +260,9 @@ final class UserManagementController extends ActionController
 
     /**
      * The core only sends the mail to enabled users with a unique address, and silently drops requests
-     * beyond its rate limit, so the message says the mail was requested, not that it arrived.
+     * beyond its rate limit, so the message says the mail was requested, not that it arrived. When the
+     * mail transport fails, the error is logged and shown as a message: the user record already exists,
+     * so an error page would hide that the account was created.
      */
     private function sendPasswordReset(int $uid, string $email): void
     {
@@ -265,7 +270,17 @@ final class UserManagementController extends ActionController
             $this->addMessage('resetUnavailable', [$email], ContextualFeedbackSeverity::WARNING);
             return;
         }
-        $this->passwordReset->initiateReset($this->request, $this->context, $email);
+        try {
+            $this->passwordReset->initiateReset($this->request, $this->context, $email);
+        } catch (TransportExceptionInterface $exception) {
+            $this->logger->error('Password reset mail for backend user {uid} could not be sent: {message}', [
+                'uid' => $uid,
+                'message' => $exception->getMessage(),
+                'exception' => $exception,
+            ]);
+            $this->addMessage('resetFailed', [$email], ContextualFeedbackSeverity::ERROR);
+            return;
+        }
         $this->addMessage('resetSent', [$email]);
     }
 

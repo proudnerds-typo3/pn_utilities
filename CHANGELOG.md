@@ -7,6 +7,12 @@ Versions follow the TYPO3 core version the extension targets.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Administration > Backend users**: when the password reset mail cannot be
+  sent, the module shows an error message and logs the transport error,
+  instead of an exception page after the user was already created.
+
 ## [14.3.3] – 2026-12-10
 
 ### Added

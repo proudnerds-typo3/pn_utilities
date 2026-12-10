@@ -311,6 +311,10 @@
 				<source>An email with a link to set a password was requested for %s.</source>
 				<target>Er is een e-mail met een link om een wachtwoord in te stellen aangevraagd voor %s.</target>
 			</trans-unit>
+			<trans-unit id="users.message.resetFailed" resname="users.message.resetFailed">
+				<source>The email to %s could not be sent: the mail settings of this installation do not work. The user exists; once mail works, send the link again with the envelope button.</source>
+				<target>De e-mail naar %s kon niet worden verstuurd: de mailinstellingen van deze installatie werken niet. De gebruiker bestaat wel; stuur de link opnieuw met de envelop zodra de mail werkt.</target>
+			</trans-unit>
 			<trans-unit id="users.message.resetUnavailable" resname="users.message.resetUnavailable">
 				<source>No email was sent to %s: password reset is switched off, or the user is disabled.</source>
 				<target>Er is geen e-mail verstuurd naar %s: wachtwoord herstellen staat uit, of de gebruiker is uitgeschakeld.</target>

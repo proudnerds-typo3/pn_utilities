@@ -12,8 +12,8 @@
 				<target>Backend-gebruikers beheren</target>
 			</trans-unit>
 			<trans-unit id="mlang_labels_tabdescr" resname="mlang_labels_tabdescr">
-				<source>Create, edit, disable and delete backend users in the groups an administrator has made assignable.</source>
-				<target>Backend-gebruikers aanmaken, bewerken, uitschakelen en verwijderen, in de groepen die een beheerder toewijsbaar heeft gemaakt.</target>
+				<source>Create, edit, disable and delete backend users in the groups an administrator has made assignable, and switch off their MFA.</source>
+				<target>Backend-gebruikers aanmaken, bewerken, uitschakelen en verwijderen, in de groepen die een beheerder toewijsbaar heeft gemaakt, en hun MFA uitzetten.</target>
 			</trans-unit>
 		</body>
 	</file>

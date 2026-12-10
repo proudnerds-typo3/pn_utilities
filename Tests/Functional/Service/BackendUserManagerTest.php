@@ -10,6 +10,7 @@ use Proudnerds\Utilities\Domain\UserInput;
 use Proudnerds\Utilities\Service\BackendUserManager;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Http\ServerRequest;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 final class BackendUserManagerTest extends FunctionalTestCase
@@ -223,6 +224,34 @@ final class BackendUserManagerTest extends FunctionalTestCase
             ->fetchAssociative();
         self::assertIsArray($log);
         self::assertSame([self::MANAGER, 'be_users', 3], [(int)$log['userid'], $log['tablename'], (int)$log['recuid']]);
+    }
+
+    public function testUserWithoutMfaIsNotMarked(): void
+    {
+        self::assertFalse($this->editor()->mfaActive);
+        self::assertFalse($this->manager()->deactivateMfa($this->editor(), new ServerRequest(), $this->actor));
+    }
+
+    public function testDeactivateMfaRemovesEveryProvider(): void
+    {
+        $this->get(ConnectionPool::class)->getConnectionForTable('be_users')->update('be_users', [
+            'mfa' => json_encode([
+                'totp' => ['secret' => 'ABCDEFGHIJKLMNOP', 'active' => true],
+                'recovery-codes' => ['codes' => ['$argon2i$x'], 'active' => true],
+            ]),
+        ], ['uid' => 3]);
+        self::assertTrue($this->editor()->mfaActive);
+
+        self::assertTrue($this->manager()->deactivateMfa($this->editor(), new ServerRequest(), $this->actor));
+
+        self::assertFalse($this->editor()->mfaActive);
+        self::assertSame([], json_decode((string)$this->row(3)['mfa'], true));
+        $log = $this->get(ConnectionPool::class)->getConnectionForTable('sys_log')
+            ->select(['userid', 'recuid', 'details'], 'sys_log', ['tablename' => 'be_users'])
+            ->fetchAssociative();
+        self::assertIsArray($log);
+        self::assertSame([self::MANAGER, 3], [(int)$log['userid'], (int)$log['recuid']]);
+        self::assertStringContainsString('MFA', (string)$log['details']);
     }
 
     private function manager(): BackendUserManager

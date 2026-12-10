@@ -11,6 +11,10 @@
 				<source>Backend user management: show the module Administration > Backend users and the field "Assignable in user management" on backend groups. After switching it on, update the database schema.</source>
 				<target>Gebruikersbeheer: toon de module Administration > Backend-gebruikers en het veld "Toewijsbaar in gebruikersbeheer" op backend-groepen. Werk na het aanzetten het databaseschema bij.</target>
 			</trans-unit>
+			<trans-unit id="switchUser" resname="switchUser">
+				<source>Log in as another user: lets user managers log in as the users they manage, like the core's "switch user" for admins. Requires backend user management.</source>
+				<target>Inloggen als een andere gebruiker: gebruikersbeheerders kunnen inloggen als de gebruikers die ze beheren, zoals admins dat in de core kunnen. Werkt alleen met gebruikersbeheer.</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

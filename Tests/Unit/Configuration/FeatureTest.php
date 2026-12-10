@@ -57,6 +57,15 @@ final class FeatureTest extends TestCase
         self::assertSame($expected, Feature::UserManagement->isEnabled());
     }
 
+    public function testSwitchUserNeedsUserManagement(): void
+    {
+        $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['pn_utilities'] = ['userManagement' => '0', 'switchUser' => '1'];
+        self::assertFalse(Feature::SwitchUser->isEnabled());
+
+        $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['pn_utilities']['userManagement'] = '1';
+        self::assertTrue(Feature::SwitchUser->isEnabled());
+    }
+
     public function testStalePagesCanBeSwitchedOff(): void
     {
         $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['pn_utilities']['stalePages'] = '0';

@@ -17,5 +17,6 @@ final readonly class ManagedUser
         public bool $disabled,
         public array $groupUids,
         public int $lastLogin,
+        public bool $mfaActive,
     ) {}
 }

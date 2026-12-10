@@ -45,6 +45,8 @@ if (Feature::UserManagement->isEnabled()) {
                 'enable',
                 'delete',
                 'sendPasswordReset',
+                'deactivateMfa',
+                ...(Feature::SwitchUser->isEnabled() ? ['switchUser'] : []),
             ],
         ],
         'routeOptions' => [

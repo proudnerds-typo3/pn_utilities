@@ -9,6 +9,9 @@
 			<trans-unit id="userManagement" resname="userManagement">
 				<source>Backend user management: show the module Administration > Backend users and the field "Assignable in user management" on backend groups. After switching it on, update the database schema.</source>
 			</trans-unit>
+			<trans-unit id="switchUser" resname="switchUser">
+				<source>Log in as another user: lets user managers log in as the users they manage, like the core's "switch user" for admins. Requires backend user management.</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

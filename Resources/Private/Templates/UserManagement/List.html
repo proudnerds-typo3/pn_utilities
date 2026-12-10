@@ -50,6 +50,9 @@
                                     <f:if condition="{user.disabled}">
                                         <span class="badge badge-warning"><f:translate key="users.disabled" /></span>
                                     </f:if>
+                                    <f:if condition="{user.mfaActive}">
+                                        <span class="badge badge-success"><f:translate key="users.mfaActive" /></span>
+                                    </f:if>
                                 </th>
                                 <td>{user.realName}</td>
                                 <td>{user.email}</td>
@@ -97,6 +100,34 @@
                                                 <button type="submit" class="btn btn-default" title="{resetLabel}">
                                                     <core:icon identifier="actions-envelope" />
                                                     <span class="visually-hidden">{resetLabel}</span>
+                                                </button>
+                                            </f:form>
+                                        </f:if>
+
+                                        <f:if condition="{user.mfaActive}">
+                                            <f:variable name="mfaLabel"><f:translate key="users.deactivateMfa" arguments="{0: user.username}" /></f:variable>
+                                            <f:form action="deactivateMfa" method="post" arguments="{uid: user.uid}" class="d-inline">
+                                                <button
+                                                    type="submit"
+                                                    class="btn btn-default t3js-modal-trigger"
+                                                    title="{mfaLabel}"
+                                                    data-severity="warning"
+                                                    data-title="{mfaLabel}"
+                                                    data-content="{f:translate(key: 'users.deactivateMfa.confirm', arguments: {0: user.username})}"
+                                                    data-button-close-text="{f:translate(key: 'users.cancel')}"
+                                                    data-button-ok-text="{f:translate(key: 'users.deactivateMfa.ok')}">
+                                                    <core:icon identifier="actions-unlock" />
+                                                    <span class="visually-hidden">{mfaLabel}</span>
+                                                </button>
+                                            </f:form>
+                                        </f:if>
+
+                                        <f:if condition="{switchUserEnabled} && !{user.disabled}">
+                                            <f:variable name="switchLabel"><f:translate key="users.switchUser" arguments="{0: user.username}" /></f:variable>
+                                            <f:form action="switchUser" method="post" arguments="{uid: user.uid}" class="d-inline">
+                                                <button type="submit" class="btn btn-default" title="{switchLabel}">
+                                                    <core:icon identifier="actions-system-backend-user-switch" />
+                                                    <span class="visually-hidden">{switchLabel}</span>
                                                 </button>
                                             </f:form>
                                         </f:if>

@@ -13,9 +13,17 @@ enum Feature: string
 {
     case StalePages = 'stalePages';
     case UserManagement = 'userManagement';
+    case SwitchUser = 'switchUser';
 
+    /**
+     * Whether an admin switched this part of the extension on. "Switch user" only counts together with
+     * user management, because it acts on the users that module lists.
+     */
     public function isEnabled(): bool
     {
+        if ($this === self::SwitchUser && !self::UserManagement->isEnabled()) {
+            return false;
+        }
         $value = $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['pn_utilities'][$this->value] ?? null;
         if ($value === null || $value === '') {
             return $this->isEnabledByDefault();
@@ -27,7 +35,7 @@ enum Feature: string
     {
         return match ($this) {
             self::StalePages => true,
-            self::UserManagement => false,
+            self::UserManagement, self::SwitchUser => false,
         };
     }
 }

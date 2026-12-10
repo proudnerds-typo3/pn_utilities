@@ -10,7 +10,7 @@
 				<source>Manage backend users</source>
 			</trans-unit>
 			<trans-unit id="mlang_labels_tabdescr" resname="mlang_labels_tabdescr">
-				<source>Create, edit, disable and delete backend users in the groups an administrator has made assignable.</source>
+				<source>Create, edit, disable and delete backend users in the groups an administrator has made assignable, and switch off their MFA.</source>
 			</trans-unit>
 		</body>
 	</file>

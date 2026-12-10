@@ -191,6 +191,38 @@
 				<source>Send %s a link to set a new password</source>
 				<target>%s een link sturen om een nieuw wachtwoord in te stellen</target>
 			</trans-unit>
+			<trans-unit id="users.switchUser" resname="users.switchUser">
+				<source>Log in as %s</source>
+				<target>Inloggen als %s</target>
+			</trans-unit>
+			<trans-unit id="users.switched.title" resname="users.switched.title">
+				<source>You are now logged in as %s</source>
+				<target>Je bent nu ingelogd als %s</target>
+			</trans-unit>
+			<trans-unit id="users.switched.text" resname="users.switched.text">
+				<source>The backend reloads with the rights of this user.</source>
+				<target>De backend laadt opnieuw met de rechten van deze gebruiker.</target>
+			</trans-unit>
+			<trans-unit id="users.switched.link" resname="users.switched.link">
+				<source>Continue to the dashboard</source>
+				<target>Verder naar het dashboard</target>
+			</trans-unit>
+			<trans-unit id="users.mfaActive" resname="users.mfaActive">
+				<source>MFA</source>
+				<target>MFA</target>
+			</trans-unit>
+			<trans-unit id="users.deactivateMfa" resname="users.deactivateMfa">
+				<source>Switch off MFA for %s</source>
+				<target>MFA uitzetten voor %s</target>
+			</trans-unit>
+			<trans-unit id="users.deactivateMfa.confirm" resname="users.deactivateMfa.confirm">
+				<source>%s can then log in with their password alone. If MFA is required in this installation, they have to set it up again at their next login.</source>
+				<target>%s kan daarna inloggen met alleen het wachtwoord. Is MFA in deze installatie verplicht, dan stelt de gebruiker het bij de volgende keer inloggen opnieuw in.</target>
+			</trans-unit>
+			<trans-unit id="users.deactivateMfa.ok" resname="users.deactivateMfa.ok">
+				<source>Switch off MFA</source>
+				<target>MFA uitzetten</target>
+			</trans-unit>
 			<trans-unit id="users.delete" resname="users.delete">
 				<source>Delete %s</source>
 				<target>%s verwijderen</target>
@@ -286,6 +318,18 @@
 			<trans-unit id="users.message.notFound" resname="users.message.notFound">
 				<source>This user does not exist or you may not manage it.</source>
 				<target>Deze gebruiker bestaat niet of je mag deze niet beheren.</target>
+			</trans-unit>
+			<trans-unit id="users.message.switchFailed" resname="users.message.switchFailed">
+				<source>You cannot log in as %s: the user cannot log in right now, or you are already logged in as someone else.</source>
+				<target>Je kunt niet inloggen als %s: deze gebruiker kan nu niet inloggen, of je bent al ingelogd als iemand anders.</target>
+			</trans-unit>
+			<trans-unit id="users.message.mfaDeactivated" resname="users.message.mfaDeactivated">
+				<source>MFA has been switched off for %s.</source>
+				<target>MFA is uitgezet voor %s.</target>
+			</trans-unit>
+			<trans-unit id="users.message.mfaNotDeactivated" resname="users.message.mfaNotDeactivated">
+				<source>MFA could not be switched off for %s, or it was not on.</source>
+				<target>MFA kon niet worden uitgezet voor %s, of stond niet aan.</target>
 			</trans-unit>
 		</body>
 	</file>

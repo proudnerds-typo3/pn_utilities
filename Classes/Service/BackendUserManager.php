@@ -6,7 +6,10 @@ namespace Proudnerds\Utilities\Service;
 
 use Proudnerds\Utilities\Domain\ManagedUser;
 use Proudnerds\Utilities\Domain\UserInput;
+use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
+use TYPO3\CMS\Core\Authentication\Mfa\MfaProviderPropertyManager;
+use TYPO3\CMS\Core\Authentication\Mfa\MfaProviderRegistry;
 use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Crypto\PasswordHashing\PasswordHashFactory;
 use TYPO3\CMS\Core\Crypto\Random;
@@ -56,6 +59,7 @@ final class BackendUserManager
         private readonly ReferenceIndex $referenceIndex,
         private readonly LogEntryRepository $logEntryRepository,
         private readonly Context $context,
+        private readonly MfaProviderRegistry $mfaProviderRegistry,
     ) {}
 
     /**
@@ -223,6 +227,34 @@ final class BackendUserManager
     }
 
     /**
+     * Switches off every MFA provider of the user, for someone who lost their authenticator or recovery
+     * codes; they set MFA up again at their next login when the installation requires it. Goes through
+     * the providers like the core's "Deactivate all providers" for admins. Returns false when the user had
+     * no active provider, or when a provider refused, which leaves the providers before it switched off.
+     */
+    public function deactivateMfa(ManagedUser $user, ServerRequestInterface $request, BackendUserAuthentication $actor): bool
+    {
+        $target = GeneralUtility::makeInstance(BackendUserAuthentication::class);
+        $target->enablecolumns = ['deleted' => true];
+        $target->setBeUserByUid($user->uid);
+        if (!is_array($target->user) || (int)$target->user['admin'] !== 0) {
+            return false;
+        }
+
+        $providers = $this->mfaProviderRegistry->getActiveProviders($target);
+        if ($providers === []) {
+            return false;
+        }
+        foreach ($providers as $provider) {
+            if (!$provider->deactivate($request, MfaProviderPropertyManager::create($provider, $target))) {
+                return false;
+            }
+        }
+        $this->log($actor, DatabaseAction::UPDATE, 'MFA of backend user "{username}" switched off in user management', $user->uid, $user->username);
+        return true;
+    }
+
+    /**
      * @param array<string, int|string> $fields
      */
     private function write(ManagedUser $user, array $fields): void
@@ -239,7 +271,7 @@ final class BackendUserManager
         $queryBuilder = $this->connectionPool->getQueryBuilderForTable(self::TABLE);
         $queryBuilder->getRestrictions()->removeAll()->add(GeneralUtility::makeInstance(DeletedRestriction::class));
         return $queryBuilder
-            ->select('uid', 'username', 'realName', 'email', 'disable', 'admin', 'usergroup', 'lastlogin', ...self::USER_PERMISSION_FIELDS)
+            ->select('uid', 'username', 'realName', 'email', 'disable', 'admin', 'usergroup', 'lastlogin', 'mfa', ...self::USER_PERMISSION_FIELDS)
             ->from(self::TABLE)
             ->where($queryBuilder->expr()->eq('admin', $queryBuilder->createNamedParameter(0, Connection::PARAM_INT)));
     }
@@ -286,7 +318,21 @@ final class BackendUserManager
             (bool)$row['disable'],
             GeneralUtility::intExplode(',', (string)$row['usergroup'], true),
             (int)$row['lastlogin'],
+            $this->hasActiveMfa($row),
         );
+    }
+
+    /**
+     * Whether the user has to enter an MFA code at login, decided by the registered providers from the
+     * row's mfa field, the same way the core decides it at login.
+     *
+     * @param array<string, mixed> $row
+     */
+    private function hasActiveMfa(array $row): bool
+    {
+        $user = GeneralUtility::makeInstance(BackendUserAuthentication::class);
+        $user->user = $row;
+        return $this->mfaProviderRegistry->hasActiveProviders($user);
     }
 
     private function log(BackendUserAuthentication $actor, int $action, string $message, int $uid, string $username): void

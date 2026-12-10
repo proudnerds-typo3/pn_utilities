@@ -7,6 +7,15 @@ Versions follow the TYPO3 core version the extension targets.
 
 ## [Unreleased]
 
+### Added
+
+- **Administration > Backend users**: user managers can switch off the MFA of
+  a user who lost their authenticator. Users with MFA get the label *MFA*.
+- **Administration > Backend users**: *Log in as* lets user managers work as
+  one of the users they manage, like the core's switch user for admins.
+  Switched off by default with the new setting `switchUser`, and only active
+  together with `userManagement`.
+
 ## [14.3.2] – 2026-11-25
 
 ### Changed

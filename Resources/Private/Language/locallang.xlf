@@ -144,6 +144,30 @@
 			<trans-unit id="users.sendPasswordReset" resname="users.sendPasswordReset">
 				<source>Send %s a link to set a new password</source>
 			</trans-unit>
+			<trans-unit id="users.switchUser" resname="users.switchUser">
+				<source>Log in as %s</source>
+			</trans-unit>
+			<trans-unit id="users.switched.title" resname="users.switched.title">
+				<source>You are now logged in as %s</source>
+			</trans-unit>
+			<trans-unit id="users.switched.text" resname="users.switched.text">
+				<source>The backend reloads with the rights of this user.</source>
+			</trans-unit>
+			<trans-unit id="users.switched.link" resname="users.switched.link">
+				<source>Continue to the dashboard</source>
+			</trans-unit>
+			<trans-unit id="users.mfaActive" resname="users.mfaActive">
+				<source>MFA</source>
+			</trans-unit>
+			<trans-unit id="users.deactivateMfa" resname="users.deactivateMfa">
+				<source>Switch off MFA for %s</source>
+			</trans-unit>
+			<trans-unit id="users.deactivateMfa.confirm" resname="users.deactivateMfa.confirm">
+				<source>%s can then log in with their password alone. If MFA is required in this installation, they have to set it up again at their next login.</source>
+			</trans-unit>
+			<trans-unit id="users.deactivateMfa.ok" resname="users.deactivateMfa.ok">
+				<source>Switch off MFA</source>
+			</trans-unit>
 			<trans-unit id="users.delete" resname="users.delete">
 				<source>Delete %s</source>
 			</trans-unit>
@@ -215,6 +239,15 @@
 			</trans-unit>
 			<trans-unit id="users.message.notFound" resname="users.message.notFound">
 				<source>This user does not exist or you may not manage it.</source>
+			</trans-unit>
+			<trans-unit id="users.message.switchFailed" resname="users.message.switchFailed">
+				<source>You cannot log in as %s: the user cannot log in right now, or you are already logged in as someone else.</source>
+			</trans-unit>
+			<trans-unit id="users.message.mfaDeactivated" resname="users.message.mfaDeactivated">
+				<source>MFA has been switched off for %s.</source>
+			</trans-unit>
+			<trans-unit id="users.message.mfaNotDeactivated" resname="users.message.mfaNotDeactivated">
+				<source>MFA could not be switched off for %s, or it was not on.</source>
 			</trans-unit>
 		</body>
 	</file>

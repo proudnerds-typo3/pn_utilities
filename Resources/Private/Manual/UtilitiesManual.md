@@ -1,6 +1,6 @@
 ---
-version: '2.3'
-date: '2026-11-25'
+version: '2.4'
+date: '2026-12-10'
 ---
 
 # Tools
@@ -14,7 +14,8 @@ Deze extensie bevat twee hulpmiddelen:
 
 Per installatie bepaal je welke hulpmiddelen beschikbaar zijn, in **Admin > Settings >
 Extension Configuration > pn_utilities**. De lijst met pagina's staat standaard aan,
-gebruikersbeheer standaard uit. Werk na het aanzetten van gebruikersbeheer het
+gebruikersbeheer en **Inloggen als** standaard uit. **Inloggen als** werkt alleen als
+gebruikersbeheer ook aanstaat. Werk na het aanzetten van gebruikersbeheer het
 databaseschema bij, met **Analyze Database Structure** in de Install Tool of met
 `typo3 database:updateschema`.
 
@@ -73,8 +74,9 @@ paginaeigenschappen of een inhoudselement op de pagina wijzigt en opslaat.
 ## Backend-gebruikers beheren
 
 Met de module **Administration > Backend-gebruikers** maak je backend-gebruikers aan,
-pas je ze aan, schakel je ze uit en verwijder je ze. Je hebt er geen adminrechten voor
-nodig.
+pas je ze aan, schakel je ze uit en verwijder je ze. Je zet er ook hun
+tweestapsverificatie (MFA) uit en, als een admin dat heeft aangezet, log je in als een
+van hen. Je hebt er geen adminrechten voor nodig.
 
 ### Instellen (door een beheerder)
 
@@ -88,10 +90,19 @@ nodig.
    gebruiker die via het gewone backendformulier is aangemaakt, krijgt er standaard de
    meeste.
 4. Geef de groep van de gebruikersbeheerders toegang tot de module
-   **Backend-gebruikers** (tabblad **Module Permissions**). Markeer die groep zelf niet als
-   toewijsbaar, tenzij gebruikersbeheerders andere gebruikersbeheerders mogen aanmaken.
+   **Backend-gebruikers** (tabblad **Module Permissions**).
+
+   Moeten gebruikersbeheerders elkaar zien en beheren? Markeer dan ook die groep als
+   toewijsbaar. Zonder dat vinkje ziet een gebruikersbeheerder zijn collega's niet. Met
+   het vinkje kan elke gebruikersbeheerder:
+
+   - andere gebruikersbeheerders aanpassen, uitschakelen en verwijderen;
+   - nieuwe gebruikersbeheerders aanmaken, of een redacteur tot gebruikersbeheerder maken.
 5. Controleer dat de installatie e-mail kan versturen. Nieuwe gebruikers stellen hun
    wachtwoord in via een link in hun mailbox.
+6. Mogen gebruikersbeheerders inloggen als de gebruikers die ze beheren? Zet dan
+   **switchUser** aan in de extensieconfiguratie. Lees eerst de sectie **Inloggen als
+   een andere gebruiker** hieronder.
 
 ### Welke gebruikers je ziet
 
@@ -100,6 +111,10 @@ gebruikers zonder groep, gebruikers met een groep die niet toewijsbaar is en je 
 account staan niet in de lijst en kun je niet aanpassen. Dat geldt ook voor gebruikers
 die naast hun groepen eigen rechten hebben, zoals een eigen startpunt in de paginaboom,
 eigen bestandsmappen, modules, talen of TSconfig.
+
+Zie je een collega-gebruikersbeheerder niet, dan is de groep van de gebruikersbeheerders
+niet toewijsbaar (zie stap 4 bij **Instellen**), of heeft die collega nog een andere groep
+die niet toewijsbaar is.
 
 ### Een gebruiker aanmaken
 
@@ -121,7 +136,50 @@ In de kolom **Acties** staan per gebruiker:
 | Potlood | Naam en groepen aanpassen. Gebruikersnaam en e-mailadres blijven gelijk; een ander e-mailadres stelt een beheerder in. |
 | Schakelaar | De gebruiker uit- of inschakelen. Een uitgeschakelde gebruiker kan niet inloggen. |
 | Envelop | Een nieuwe link sturen om een wachtwoord in te stellen |
+| Open slot | De tweestapsverificatie (MFA) uitzetten, na een bevestiging. Alleen zichtbaar bij gebruikers met het label **MFA**. |
+| Gebruiker met pijlen | Inloggen als deze gebruiker. Alleen zichtbaar als een admin **Inloggen als** heeft aangezet, en niet bij uitgeschakelde gebruikers. |
 | Prullenbak | De gebruiker verwijderen, na een bevestiging |
 
 Alle wijzigingen komen in het logboek van TYPO3 (module **Log**), met de naam van wie
-ze heeft gedaan.
+ze heeft gedaan. Dat geldt ook voor het uitzetten van MFA en voor inloggen als een
+andere gebruiker.
+
+### Tweestapsverificatie (MFA) uitzetten
+
+Is een gebruiker de app met codes of de herstelcodes kwijt, dan kan die niet meer
+inloggen. Zet dan de MFA van die gebruiker uit:
+
+1. Zoek de gebruiker in de lijst. Gebruikers met MFA hebben het label **MFA**.
+2. Klik in de kolom **Acties** op het open slot en bevestig.
+3. De gebruiker logt daarna in met alleen het wachtwoord. Is MFA in de installatie
+   verplicht, dan vraagt TYPO3 direct om MFA opnieuw in te stellen.
+
+Alle MFA-methoden van de gebruiker gaan uit, ook de herstelcodes. Controleer eerst of
+je echt met de gebruiker zelf praat, bijvoorbeeld door terug te bellen: wie MFA laat
+uitzetten, heeft daarna alleen nog het wachtwoord nodig.
+
+### Inloggen als een andere gebruiker
+
+Wil je zien wat een redacteur ziet, of iets voor iemand doen, dan log je in als die
+gebruiker. Een admin zet dit eerst aan met **switchUser** in de extensieconfiguratie.
+
+1. Klik in de kolom **Acties** op **Inloggen als** bij de gebruiker.
+2. Bevestig zo nodig je eigen wachtwoord. De hele backend laadt opnieuw, op het
+   Dashboard. Rechtsboven zie je als wie je nu werkt. Je werkt met de rechten,
+   instellingen en open documenten van die gebruiker.
+3. Klaar? Open rechtsboven het gebruikersmenu en kies de knop om terug te gaan naar je
+   eigen account (in een Engelse backend: **Exit switch user mode**). Je komt terug in
+   **Backend-gebruikers**.
+
+Goed om te weten:
+
+- Je kunt alleen inloggen als gebruikers die in je lijst staan. Staat de groep van de
+  gebruikersbeheerders op toewijsbaar, dan kun je dus ook inloggen als een andere
+  gebruikersbeheerder.
+- Je hoeft de tweestapsverificatie (MFA) van die gebruiker niet in te voeren.
+- Terwijl je als iemand anders werkt, kun je niet nog een keer overstappen.
+- Het logboek (module **Log**) toont dat je bent overgestapt, en bij elke wijziging
+  die je daarna doet ook jouw naam.
+
+Zet deze functie alleen aan als de organisatie dat wil: wie inlogt als een collega, ziet
+diens instellingen en werk in de backend. Leg die afspraak vast.

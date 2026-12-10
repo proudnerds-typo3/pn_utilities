@@ -7,6 +7,8 @@ Versions follow the TYPO3 core version the extension targets.
 
 ## [Unreleased]
 
+## [14.3.3] – 2026-12-10
+
 ### Added
 
 - **Administration > Backend users**: user managers can switch off the MFA of
@@ -63,7 +65,8 @@ typo3-seed installation.
 - Command `pn:powermail:convert`
 - Editor manual as a dashboard widget
 
-[Unreleased]: https://github.com/proudnerds-typo3/pn_utilities/compare/14.3.2...HEAD
+[Unreleased]: https://github.com/proudnerds-typo3/pn_utilities/compare/14.3.3...HEAD
+[14.3.3]: https://github.com/proudnerds-typo3/pn_utilities/compare/14.3.2...14.3.3
 [14.3.2]: https://github.com/proudnerds-typo3/pn_utilities/compare/14.3.1...14.3.2
 [14.3.1]: https://github.com/proudnerds-typo3/pn_utilities/compare/14.3.0...14.3.1
 [14.3.0]: https://github.com/proudnerds-typo3/pn_utilities/releases/tag/14.3.0

@@ -58,7 +58,7 @@
         "typo3/cms": {
             "extension-key": "pn_utilities",
             "skip-ter-packagist-import": true,
-            "version": "14.3.3",
+            "version": "14.3.4",
             "Package": {
                 "providesPackages": {}
             },
